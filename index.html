@@ -43,6 +43,7 @@
 
         <section id="research" aria-labelledby="research-title">
             <div class="section-heading"><div><p class="eyebrow">University of Virginia</p><h2 id="research-title">Current research</h2></div><span class="section-note">Ongoing · Simulation research</span></div>
+            <p>I investigate how robots can turn object-part understanding into accurate, reliable physical interaction. Across complementary approaches to representation, action learning, and execution, I study how visual observations, robot state, and available demonstrations can support precise interaction and extend it into sustained manipulation and longer tasks. A longer-term goal is to reduce dependence on privileged simulator information and support useful assistance in real environments.</p>
             <article class="research-row">
                 <figure class="research-media">
                     <img src="assets/img/part2action_bottle_neck.gif" alt="Part2Action simulation of a Franka Panda robot manipulating a bottle at its neck" loading="lazy" data-motion>
@@ -52,8 +53,9 @@
                 <div><p class="project-label">Part2Action</p><h3>Part-guided robotic manipulation</h3>
                     <ul class="research-goals">
                         <li>Enable robots to follow instructions about specific object parts, such as “grasp the bottle at its neck.”</li>
-                        <li>Explore how understanding where to interact with an object can guide robot manipulation.</li>
-                        <li>Aim to extend part-guided manipulation to human–robot interaction and assistance.</li>
+                        <li>Investigate how part grounding, predicted contact geometry, and temporal action learning connect an intended interaction to robot motion.</li>
+                        <li>Compare matched policies with and without geometry conditioning throughout the motion, examining how representation and control affect accurate part-guided interaction.</li>
+                        <li>Use these experiments to work toward sustained manipulation and human–robot assistance.</li>
                     </ul>
                     <p class="research-meta">Master's research · Advised by Professor Yen-Ling Kuo</p>
                     <p class="research-links">[ <a href="https://github.com/jinyoonok2/interactive-robotics" aria-label="Part2Action repository on GitHub">GitHub</a> ]</p>
@@ -115,12 +117,13 @@
             <article class="project-row">
                 <div><p class="project-label">Robotic manipulation<br>Ongoing</p></div>
                 <div>
-                    <h3>Part-Aware Policy Learning</h3>
+                    <h3>Part-Aware Interaction Poses for Stable Door Grasping</h3>
                     <span>Jinyoon Kim &middot; UVA IR course project</span><br>
                     <span>[ <a href="https://github.com/jinyoonok2/part-aware-policy-learning" aria-label="Part-aware policy learning repository on GitHub">GitHub</a> ]</span>
                     <ul>
-                        <li>Investigate whether focusing on task-relevant object parts helps robots learn manipulation policies that generalize to unseen objects.</li>
-                        <li>Compare part-aware and global visual representations for tasks such as opening drawers or cabinets.</li>
+                        <li>Explore explicit interaction-pose prediction as a complementary route from object-part understanding to physical action, using RGB observations, robot state, and simulator-derived handle points.</li>
+                        <li>Train a pose predictor from expert demonstrations and combine it with local grasp control around frozen MolmoBot for RB-Y1 door manipulation in MolmoSpaces.</li>
+                        <li>Evaluate both door opening and sustained grasp retention to understand how precise initial interaction can develop into continued manipulation.</li>
                     </ul>
                 </div>
             </article>
