@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Jinyoon Kim is a Computer Science master's student at the University of Virginia researching embodied AI, part-guided manipulation, and long-horizon interactive robotics.">
+    <meta name="description" content="Jinyoon Kim is a Computer Science master's student at the University of Virginia researching embodied AI, part-guided manipulation, and human–robot interaction.">
     <title>Jinyoon Kim | Embodied AI &amp; Robotics</title>
     <link rel="stylesheet" href="assets/css/portfolio.css">
     <script src="assets/js/research-media.js" defer></script>
@@ -24,7 +24,7 @@
                 <p class="eyebrow">University of Virginia · Computer Science</p>
                 <h1 id="intro-title">Jinyoon Kim</h1>
                 <p class="intro-focus">Learning how robots perceive, act, and interact.</p>
-                <p>I am a master's student in Computer Science at the University of Virginia, advised by <strong>Professor Yen-Ling Kuo</strong>. My research connects <strong>embodied AI, computer vision, and language</strong>, with a focus on part-guided manipulation and long-horizon interactive robotics.</p>
+                <p>I am a master's student in Computer Science at the University of Virginia, advised by <strong>Professor Yen-Ling Kuo</strong>. My research connects <strong>embodied AI, computer vision, and language</strong>, with a focus on how robots turn part-level instructions into reliable physical interaction.</p>
                 <p>Previously, I studied Computer Science at Penn State University, graduating in 2024. My earlier work explored medical image analysis, self-supervised learning, and uncertainty-aware segmentation.</p>
                 <div class="profile-links" aria-label="Profile links">
                     <a href="assets/pdfs/Jinyoon_Kim_CV_UVA.pdf" target="_blank" rel="noopener">CV ↗</a>
@@ -43,7 +43,7 @@
 
         <section id="research" aria-labelledby="research-title">
             <div class="section-heading"><div><p class="eyebrow">University of Virginia</p><h2 id="research-title">Current research</h2></div><span class="section-note">Ongoing · Simulation research</span></div>
-            <p>I investigate how robots can turn object-part understanding into accurate, reliable physical interaction. Across complementary approaches to representation, action learning, and execution, I study how visual observations, robot state, and available demonstrations can support precise interaction and extend it into sustained manipulation and longer tasks. A longer-term goal is to reduce dependence on privileged simulator information and support useful assistance in real environments.</p>
+            <p>I study how robots turn part-level instructions into reliable physical interaction. My current focus is the interaction goal: where and how the robot should grasp a part. I make this goal an explicit, inspectable interface between perception and control, and measure how much it helps, how precise it must be, and whether a learned estimator can supply it. The longer-term aim is goals that people can check and correct, so that robots can assist in real environments.</p>
             <article class="research-row">
                 <figure class="research-media">
                     <img src="assets/img/part2action_bottle_neck.gif" alt="Part2Action simulation of a Franka Panda robot manipulating a bottle at its neck" loading="lazy" data-motion>
@@ -53,9 +53,9 @@
                 <div><p class="project-label">Part2Action</p><h3>Part-guided robotic manipulation</h3>
                     <ul class="research-goals">
                         <li>Enable robots to follow instructions about specific object parts, such as “grasp the bottle at its neck.”</li>
-                        <li>Investigate how part grounding, predicted contact geometry, and temporal action learning connect an intended interaction to robot motion.</li>
-                        <li>Compare matched policies with and without geometry conditioning throughout the motion, examining how representation and control affect accurate part-guided interaction.</li>
-                        <li>Use these experiments to work toward sustained manipulation and human–robot assistance.</li>
+                        <li>Make the grasp goal, the gripper pose the robot should reach, an explicit interface between part grounding and a goal-conditioned diffusion policy, so the goal can be inspected before the robot moves.</li>
+                        <li>Train matched policies with and without the goal on the PartInstruct benchmark, and use controlled, scene-paired simulation studies to measure how much the goal helps, how precise it must be, and whether a learned estimator can supply it.</li>
+                        <li>Work toward goals that people can check and correct during human–robot assistance.</li>
                     </ul>
                     <p class="research-meta">Master's research · Advised by Professor Yen-Ling Kuo</p>
                     <p class="research-links">[ <a href="https://github.com/jinyoonok2/interactive-robotics" aria-label="Part2Action repository on GitHub">GitHub</a> ]</p>
@@ -115,15 +115,15 @@
         <section id="projects" aria-labelledby="projects-title">
             <div class="section-heading"><h2 id="projects-title">Selected UVA projects</h2></div>
             <article class="project-row">
-                <div><p class="project-label">Robotic manipulation<br>Ongoing</p></div>
+                <div><p class="project-label">Mobile manipulation<br>Ongoing</p></div>
                 <div>
-                    <h3>Part-Aware Interaction Poses for Stable Door Grasping</h3>
-                    <span>Jinyoon Kim &middot; UVA IR course project</span><br>
+                    <h3>Failure-Aware VLM Supervision for Mobile Door Opening</h3>
+                    <span>Jinyoon Kim &middot; Course project, CS 6501: Learning for Interactive Robots</span><br>
                     <span>[ <a href="https://github.com/jinyoonok2/part-aware-policy-learning" aria-label="Part-aware policy learning repository on GitHub">GitHub</a> ]</span>
                     <ul>
-                        <li>Explore explicit interaction-pose prediction as a complementary route from object-part understanding to physical action, using RGB observations, robot state, and simulator-derived handle points.</li>
-                        <li>Train a pose predictor from expert demonstrations and combine it with local grasp control around frozen MolmoBot for RB-Y1 door manipulation in MolmoSpaces.</li>
-                        <li>Evaluate both door opening and sustained grasp retention to understand how precise initial interaction can develop into continued manipulation.</li>
+                        <li>Study how a robot can notice that one of its skills failed, recover, and know when a task is really done, using a vision–language model as a supervisor over fixed skills.</li>
+                        <li>Fine-tuned Qwen3.5-4B with LoRA and DAgger corrections on 21K hindsight-labeled decisions from 2.4K simulated episodes, including injected parking and early-opening failures.</li>
+                        <li>The supervisor tells an RB-Y1 mobile manipulator when to switch skills, recover, or finish, over A* navigation and a pretrained MolmoBot opening policy in MolmoSpaces; evaluated in held-out houses for success, false finishes, and recoveries.</li>
                     </ul>
                 </div>
             </article>
