@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Jinyoon Kim is a Computer Science master's student at the University of Virginia researching embodied AI, part-guided manipulation, and human–robot interaction.">
+    <meta name="description" content="Jinyoon Kim is a Computer Science master's student at the University of Virginia researching embodied AI, part-guided manipulation, long-horizon tasks, and human–robot interaction.">
     <title>Jinyoon Kim | Embodied AI &amp; Robotics</title>
     <link rel="stylesheet" href="assets/css/portfolio.css">
     <script src="assets/js/research-media.js" defer></script>
@@ -24,7 +24,7 @@
                 <p class="eyebrow">University of Virginia · Computer Science</p>
                 <h1 id="intro-title">Jinyoon Kim</h1>
                 <p class="intro-focus">Learning how robots perceive, act, and interact.</p>
-                <p>I am a master's student in Computer Science at the University of Virginia, advised by <strong>Professor Yen-Ling Kuo</strong>. My research connects <strong>embodied AI, computer vision, and language</strong>, with a focus on how robots turn part-level instructions into reliable physical interaction.</p>
+                <p>I am a master's student in Computer Science at the University of Virginia, advised by <strong>Professor Yen-Ling Kuo</strong>. My research connects <strong>embodied AI, computer vision, and language</strong>, with a focus on how robots turn part-level instructions into reliable physical interaction, from a single grasp to multi-step tasks.</p>
                 <p>Previously, I studied Computer Science at Penn State University, graduating in 2024. My earlier work explored medical image analysis, self-supervised learning, and uncertainty-aware segmentation.</p>
                 <div class="profile-links" aria-label="Profile links">
                     <a href="assets/pdfs/Jinyoon_Kim_CV_UVA.pdf" target="_blank" rel="noopener">CV ↗</a>
@@ -43,7 +43,7 @@
 
         <section id="research" aria-labelledby="research-title">
             <div class="section-heading"><div><p class="eyebrow">University of Virginia</p><h2 id="research-title">Current research</h2></div><span class="section-note">Ongoing · Simulation research</span></div>
-            <p>I study how robots turn part-level instructions into reliable physical interaction. My current focus is the interaction goal: where and how the robot should grasp a part. I make this goal an explicit, inspectable interface between perception and control, and measure how much it helps, how precise it must be, and whether a learned estimator can supply it. The longer-term aim is goals that people can check and correct, so that robots can assist in real environments.</p>
+            <p>I study how robots turn part-level instructions into reliable physical interaction. My current focus is the interaction goal: where and how the robot should grasp a part. I make this goal an explicit, inspectable interface between perception and control, and carry it through multi-step tasks in which the robot must keep hold of the part after the grasp. The longer-term aim is goals that people can check and correct with little effort: the robot proposes candidates and asks only when it is unsure, so that it can assist in real environments.</p>
             <article class="research-row">
                 <figure class="research-media">
                     <img src="assets/img/part2action_bottle_neck.gif" alt="Part2Action simulation of a Franka Panda robot manipulating a bottle at its neck" loading="lazy" data-motion>
@@ -52,10 +52,10 @@
                 </figure>
                 <div><p class="project-label">Part2Action</p><h3>Part-guided robotic manipulation</h3>
                     <ul class="research-goals">
-                        <li>Enable robots to follow instructions about specific object parts, such as “grasp the bottle at its neck.”</li>
-                        <li>Make the grasp goal, the gripper pose the robot should reach, an explicit interface between part grounding and a goal-conditioned diffusion policy, so the goal can be inspected before the robot moves.</li>
-                        <li>Train matched policies with and without the goal on the PartInstruct benchmark, and use controlled, scene-paired simulation studies to measure how much the goal helps, how precise it must be, and whether a learned estimator can supply it.</li>
-                        <li>Work toward goals that people can check and correct during human–robot assistance.</li>
+                        <li>Enable robots to follow instructions about specific object parts, such as “hold the neck of the bottle and slide it to the left.”</li>
+                        <li>Make the grasp goal, the gripper pose the robot should reach, an explicit interface: a part-grounded model proposes candidate goals, and a goal-conditioned policy reaches the chosen goal and keeps hold of the part through the steps that follow.</li>
+                        <li>Measure task success, not only grasp success, in scene-paired simulation studies on the PartInstruct benchmark: how much the goal helps, how precise it must be, and how much is lost when a learned model supplies it.</li>
+                        <li>Study when the robot should ask: it checks its own candidates and asks a person to choose among them only when it is unsure, so that corrections stay quick and rare.</li>
                     </ul>
                     <p class="research-meta">Master's research · Advised by Professor Yen-Ling Kuo</p>
                     <p class="research-links">[ <a href="https://github.com/jinyoonok2/interactive-robotics" aria-label="Part2Action repository on GitHub">GitHub</a> ]</p>
