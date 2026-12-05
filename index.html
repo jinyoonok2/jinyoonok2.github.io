@@ -67,13 +67,14 @@
                     <figcaption>Connecting navigation with door interaction.</figcaption>
                     <button class="motion-toggle" type="button" hidden aria-pressed="false">Pause animation</button>
                 </figure>
-                <div><p class="project-label">Long-horizon interactive robotics</p><h3>From navigation to physical interaction</h3>
+                <div><p class="project-label">Long-Horizon Policy Learning</p><h3>From navigation to multi-step household tasks</h3>
                     <ul class="research-goals">
-                        <li>Study how robots connect navigation with physical interaction in continuous tasks, such as reaching and opening a door.</li>
-                        <li>Investigate how robot foundation models can support reliable interaction over longer task sequences.</li>
+                        <li>Build an RB-Y1 mobile manipulator that completes multi-step household tasks in one continuous run, such as navigating to a door, opening it, and picking up an object in the next room.</li>
+                        <li>Use only information a real home robot has: language instructions, its own cameras and joint sensors, and a map built during setup. Simulator ground truth only generates demonstrations and scores results.</li>
+                        <li>Generate thousands of continuous multi-skill demonstrations in MolmoSpaces and train a vision–language supervisor that plans subtasks, detects failures, and recovers, over pretrained MolmoBot skills.</li>
                     </ul>
-                    <p class="research-meta">Ongoing contribution to Link Lab research at the University of Virginia</p>
-                    <p class="research-links">[ <a href="https://github.com/jinyoonok2/LRL_project" aria-label="Long-horizon interactive robotics repository on GitHub">GitHub</a> ]</p>
+                    <p class="research-meta">Ongoing contribution to Link Lab research at the University of Virginia &middot; formerly Part-Aware Policy Learning</p>
+                    <p class="research-links">[ <a href="https://github.com/jinyoonok2/long-horizon-policy-learning" aria-label="Long-Horizon Policy Learning repository on GitHub">GitHub</a> ]</p>
                 </div>
             </article>
             <article class="research-row">
@@ -115,11 +116,11 @@
         <section id="projects" aria-labelledby="projects-title">
             <div class="section-heading"><h2 id="projects-title">Selected UVA projects</h2></div>
             <article class="project-row">
-                <div><p class="project-label">Mobile manipulation<br>Ongoing</p></div>
+                <div><p class="project-label">Mobile manipulation<br>Fall 2026</p></div>
                 <div>
                     <h3>Failure-Aware VLM Supervision for Mobile Door Opening</h3>
                     <span>Jinyoon Kim &middot; Course project, CS 6501: Learning for Interactive Robots</span><br>
-                    <span>[ <a href="https://github.com/jinyoonok2/part-aware-policy-learning" aria-label="Part-aware policy learning repository on GitHub">GitHub</a> ]</span>
+                    <span>[ <a href="https://github.com/jinyoonok2/long-horizon-policy-learning/tree/course-final" aria-label="Course project code (tag course-final) on GitHub">GitHub</a> ]</span>
                     <ul>
                         <li>Study how a robot can notice that one of its skills failed, recover, and know when a task is really done, using a vision–language model as a supervisor over fixed skills.</li>
                         <li>Fine-tuned Qwen3.5-4B with LoRA and DAgger corrections on 21K hindsight-labeled decisions from 2.4K simulated episodes, including injected parking and early-opening failures.</li>
