@@ -70,9 +70,11 @@
                 </figure>
                 <div><p class="project-label">Long-Horizon Policy Learning</p><h3>From navigation to multi-step household tasks</h3>
                     <ul class="research-goals">
-                        <li>Build an RB-Y1 mobile manipulator that completes multi-step household tasks in one continuous run, such as navigating to a door, opening it, and picking up an object in the next room.</li>
+                        <li><strong>Goal:</strong> an RB-Y1 mobile manipulator that completes multi-step household tasks in one continuous run, such as navigating to a door, opening it, and picking up an object in the next room.</li>
                         <li>Use only information a real home robot has: language instructions, its own cameras and joint sensors, and a map built during setup. Simulator ground truth only generates demonstrations and scores results.</li>
-                        <li>Generate thousands of continuous multi-skill demonstrations in MolmoSpaces and train a vision–language supervisor that plans subtasks, detects failures, and recovers, over pretrained MolmoBot skills.</li>
+                        <li>Recorded about 5,500 continuous runs in MolmoSpaces houses, including 1,076 where the robot retries after a failure.</li>
+                        <li>Trained the parts that sit on top of pretrained MolmoBot skills: a pointing model that finds the door handle and the object in the camera image (Molmo2-4B), a local navigation policy (NavDP), and a vision–language supervisor (Qwen3.5-9B) that decides when to switch skills, recover, or finish.</li>
+                        <li>Next: closed-loop evaluation of the whole system in houses it has never seen.</li>
                     </ul>
                     <p class="research-meta">Ongoing contribution to Link Lab research at the University of Virginia &middot; formerly Part-Aware Policy Learning</p>
                     <p class="research-links">[ <a href="https://github.com/jinyoonok2/long-horizon-policy-learning" aria-label="Long-Horizon Policy Learning repository on GitHub">GitHub</a> ]</p>
