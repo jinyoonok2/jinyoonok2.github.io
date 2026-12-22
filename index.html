@@ -43,20 +43,20 @@
 
         <section id="research" aria-labelledby="research-title">
             <div class="section-heading"><div><p class="eyebrow">University of Virginia</p><h2 id="research-title">Current research</h2></div><span class="section-note">Ongoing · Simulation research</span></div>
-            <p>I study how robots turn part-level instructions into reliable physical interaction. My current focus is the interaction goal: where and how the robot should grasp a part. I make this goal an explicit, inspectable interface between perception and control, and carry it through multi-step tasks in which the robot must keep hold of the part after the grasp. The longer-term aim is a robot that asks a person only when its options would lead to different outcomes, learns from the person's choices so that it asks less over time, and, as its own skill grows, asks about what the person wants rather than whether a grasp will work.</p>
+            <p>I study how robots turn part-level instructions into reliable physical interaction. An instruction such as “hold the neck of the bottle and slide it to the left” names the part, but not the exact grasp, and that grasp decides whether the rest of the task can succeed: a grasp that holds the object can still make a later move or turn fail. My goal is a robot that chooses its grasp for the whole task, not only for the moment of grasping. Later, I want the person to tell the robot what they need, such as which part of a tool to hand over, while the robot makes sure the task works.</p>
             <article class="research-row">
                 <figure class="research-media">
-                    <img src="assets/img/part2action_bottle_neck.gif" alt="Part2Action simulation of a Franka Panda robot manipulating a bottle at its neck" loading="lazy" data-motion>
-                    <figcaption>Part-guided bottle manipulation.</figcaption>
+                    <img src="assets/img/part2action_grasp_choice.gif" alt="Two simulated runs of a Franka Panda robot lifting a bucket by its right side, moving it to the right and turning it. Top: the first grasp loses the bucket during the move. Bottom: a grasp chosen for the whole task holds through every step." width="420" height="638" loading="lazy" data-motion>
+                    <figcaption>Same bucket and instruction, two grasps on its right side. Top: the robot's first grasp lifts the bucket but loses it while moving it. Bottom: the grasp chosen for the whole task holds through every step.</figcaption>
                     <button class="motion-toggle" type="button" hidden aria-pressed="false">Pause animation</button>
                 </figure>
                 <div><p class="project-label">Part2Action</p><h3>Part-guided robotic manipulation</h3>
                     <ul class="research-goals">
-                        <li>Enable robots to follow instructions about specific object parts, such as “hold the neck of the bottle and slide it to the left.”</li>
-                        <li>Make the grasp goal, the gripper pose the robot should reach, an explicit interface: a part-grounded model proposes candidate goals, and a goal-conditioned policy reaches the chosen goal and keeps hold of the part through the steps that follow.</li>
-                        <li>Measure task success, not only grasp success, in scene-paired simulation studies on the PartInstruct benchmark, with preregistered comparisons.</li>
-                        <li>Study how a person can best help: in which form, and on which tasks their input actually changes the outcome.</li>
-                        <li>Learn the person's judgement from their choices, show options a person can tell apart, and ask less as the robot improves; later, ask about intent, such as which part of a tool to hand over.</li>
+                        <li><strong>Goal:</strong> choose the grasp on the named part that lets the whole multi-step task finish, such as lifting a bucket by its right side, moving it to the right, then turning it, not only the grasp that holds.</li>
+                        <li>Learn this choice from outcomes: many candidate grasps on the part are each carried out to the end in simulation, and a model learns which ones complete the task.</li>
+                        <li>Keep the grasp an explicit interface: a goal-conditioned policy reaches the chosen grasp, and simple rules check the hold and carry out the moves and turns that follow.</li>
+                        <li>Measure task success, not only grasp success, on new scenes of the PartInstruct benchmark, with comparisons fixed in advance.</li>
+                        <li>Next: one network that both proposes and judges grasps, trained on these outcomes; later, the person's role: telling the robot which part they need.</li>
                     </ul>
                     <p class="research-meta">Master's research · Advised by Professor Yen-Ling Kuo</p>
                     <p class="research-links">[ <a href="https://github.com/jinyoonok2/interactive-robotics" aria-label="Part2Action repository on GitHub">GitHub</a> ]</p>
